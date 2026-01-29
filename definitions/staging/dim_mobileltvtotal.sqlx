@@ -1,0 +1,24 @@
+config {
+  type: "incremental",
+  name: "dim_mobileltvtotal",
+  uniqueKey: ["id"],
+  tags: ["navigation"],
+  dependencies: ["pre_dim_mobileltvtotal_unique"],
+  bigquery: {
+    labels: {
+      "entorno": "${dataform.projectConfig.vars.entorno}", 
+      "medio": "dataesp",
+      "owner": "nlozano-grupoprisa-com",
+      "pais": "es",
+      "proyecto": "${dataform.projectConfig.vars.proyecto}",
+      "un": "prisamedia"
+    }
+  },
+  description: "Ingresos totales generados por un usuario en toda su vida de uso de la app.",
+  columns: {
+    id: "Dimension hash",
+    value: "Ingresos totales generados por un usuario en toda su vida de uso de la app."
+  }
+}
+
+${dim_mobileltvtotal.query(`AND date <= '${dataform.projectConfig.vars.v_datetime}'`, 'ref("navegacion_fabio_20250907")')}

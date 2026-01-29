@@ -1,0 +1,24 @@
+config {
+  type: "incremental",
+  name: "dim_click_tag",
+  uniqueKey: ["id"],
+  tags: ["navigation"],
+  dependencies: ["pre_dim_click_tag_unique"],
+  bigquery: {
+    labels: {
+      "entorno": "${dataform.projectConfig.vars.entorno}", 
+      "medio": "dataesp",
+      "owner": "nlozano-grupoprisa-com",
+      "pais": "es",
+      "proyecto": "${dataform.projectConfig.vars.proyecto}",
+      "un": "prisamedia"
+    }
+  },
+  description: "Etiqueta o identificador asignado al clic.",
+  columns: {
+    id: "Dimension hash",
+    value: "Etiqueta o identificador asignado al clic."
+  }
+}
+
+${dim_click_tag.query(`AND date <= '${dataform.projectConfig.vars.v_datetime}'`, 'ref("navegacion_fabio_20250907")')}

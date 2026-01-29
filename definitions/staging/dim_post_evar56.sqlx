@@ -1,0 +1,24 @@
+config {
+  type: "incremental",
+  name: "dim_post_evar56",
+  uniqueKey: ["id"],
+  tags: ["navigation"],
+  dependencies: ["pre_dim_post_evar56_unique"],
+  bigquery: {
+    labels: {
+      "entorno": "${dataform.projectConfig.vars.entorno}", 
+      "medio": "dataesp",
+      "owner": "nlozano-grupoprisa-com",
+      "pais": "es",
+      "proyecto": "${dataform.projectConfig.vars.proyecto}",
+      "un": "prisamedia"
+    }
+  },
+  description: "Enviado con el evento de % de Scroll, indica el nivel de scroll actual. El evento de %Scroll se env\u00eda solamente en test temporales o en contenidos especiale con lo que esta dimensi\u00f3n normalmente estar\u00e1 vac\u00eda.",
+  columns: {
+    id: "Dimension hash",
+    value: "Enviado con el evento de % de Scroll, indica el nivel de scroll actual. El evento de %Scroll se env\u00eda solamente en test temporales o en contenidos especiale con lo que esta dimensi\u00f3n normalmente estar\u00e1 vac\u00eda."
+  }
+}
+
+${dim_post_evar56.query(`AND date <= '${dataform.projectConfig.vars.v_datetime}'`, 'ref("navegacion_fabio_20250907")')}

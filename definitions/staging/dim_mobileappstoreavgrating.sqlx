@@ -1,0 +1,24 @@
+config {
+  type: "incremental",
+  name: "dim_mobileappstoreavgrating",
+  uniqueKey: ["id"],
+  tags: ["navigation"],
+  dependencies: ["pre_dim_mobileappstoreavgrating_unique"],
+  bigquery: {
+    labels: {
+      "entorno": "${dataform.projectConfig.vars.entorno}", 
+      "medio": "dataesp",
+      "owner": "nlozano-grupoprisa-com",
+      "pais": "es",
+      "proyecto": "${dataform.projectConfig.vars.proyecto}",
+      "un": "prisamedia"
+    }
+  },
+  description: "Promedio de estrellas (rating) obtenido en la tienda de aplicaciones.",
+  columns: {
+    id: "Dimension hash",
+    value: "Promedio de estrellas (rating) obtenido en la tienda de aplicaciones."
+  }
+}
+
+${dim_mobileappstoreavgrating.query(`AND date <= '${dataform.projectConfig.vars.v_datetime}'`, 'ref("navegacion_fabio_20250907")')}

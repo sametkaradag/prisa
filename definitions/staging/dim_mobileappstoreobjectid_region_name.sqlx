@@ -1,0 +1,24 @@
+config {
+  type: "incremental",
+  name: "dim_mobileappstoreobjectid_region_name",
+  uniqueKey: ["id"],
+  tags: ["navigation"],
+  dependencies: ["pre_dim_mobileappstoreobjectid_region_name_unique"],
+  bigquery: {
+    labels: {
+      "entorno": "${dataform.projectConfig.vars.entorno}", 
+      "medio": "dataesp",
+      "owner": "nlozano-grupoprisa-com",
+      "pais": "es",
+      "proyecto": "${dataform.projectConfig.vars.proyecto}",
+      "un": "prisamedia"
+    }
+  },
+  description: "Regi\u00f3n geogr\u00e1fica asociada a la acci\u00f3n en la app store.",
+  columns: {
+    id: "Dimension hash",
+    value: "Regi\u00f3n geogr\u00e1fica asociada a la acci\u00f3n en la app store."
+  }
+}
+
+${dim_mobileappstoreobjectid_region_name.query(`AND date <= '${dataform.projectConfig.vars.v_datetime}'`, 'ref("navegacion_fabio_20250907")')}

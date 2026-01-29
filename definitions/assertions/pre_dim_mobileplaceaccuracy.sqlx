@@ -1,0 +1,11 @@
+config {
+  type: "assertion",
+  name: "pre_dim_mobileplaceaccuracy_unique"
+}
+
+SELECT
+  FARM_FINGERPRINT(LOWER(TRIM(mobileplaceaccuracy))) AS id
+FROM ${ref("navegacion_fabio_20250907")}
+WHERE mobileplaceaccuracy IS NOT NULL
+GROUP BY 1
+HAVING COUNT(*) > 1

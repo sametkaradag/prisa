@@ -1,0 +1,24 @@
+config {
+  type: "incremental",
+  name: "dim_post_evar1",
+  uniqueKey: ["id"],
+  tags: ["navigation"],
+  dependencies: ["pre_dim_post_evar1_unique"],
+  bigquery: {
+    labels: {
+      "entorno": "${dataform.projectConfig.vars.entorno}", 
+      "medio": "dataesp",
+      "owner": "nlozano-grupoprisa-com",
+      "pais": "es",
+      "proyecto": "${dataform.projectConfig.vars.proyecto}",
+      "un": "prisamedia"
+    }
+  },
+  description: "URL completa de la p\u00e1gina actual. Contiene par\u00e1metros y protocolo. Adem\u00e1s, al tener muchos valores dentro de la Report Suite es una dimensi\u00f3n muy propensa a Low-Traffic. Poco recomendable para analizar tr\u00e1fico de p\u00e1ginas.",
+  columns: {
+    id: "Dimension hash",
+    value: "URL completa de la p\u00e1gina actual. Contiene par\u00e1metros y protocolo. Adem\u00e1s, al tener muchos valores dentro de la Report Suite es una dimensi\u00f3n muy propensa a Low-Traffic. Poco recomendable para analizar tr\u00e1fico de p\u00e1ginas."
+  }
+}
+
+${dim_post_evar1.query(`AND date <= '${dataform.projectConfig.vars.v_datetime}'`, 'ref("navegacion_fabio_20250907")')}

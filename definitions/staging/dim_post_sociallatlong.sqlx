@@ -1,0 +1,24 @@
+config {
+  type: "incremental",
+  name: "dim_post_sociallatlong",
+  uniqueKey: ["id"],
+  tags: ["navigation"],
+  dependencies: ["pre_dim_post_sociallatlong_unique"],
+  bigquery: {
+    labels: {
+      "entorno": "${dataform.projectConfig.vars.entorno}", 
+      "medio": "dataesp",
+      "owner": "nlozano-grupoprisa-com",
+      "pais": "es",
+      "proyecto": "${dataform.projectConfig.vars.proyecto}",
+      "un": "prisamedia"
+    }
+  },
+  description: "Coordenadas geogr\u00e1ficas asociadas a la interacci\u00f3n social.",
+  columns: {
+    id: "Dimension hash",
+    value: "Coordenadas geogr\u00e1ficas asociadas a la interacci\u00f3n social."
+  }
+}
+
+${dim_post_sociallatlong.query(`AND date <= '${dataform.projectConfig.vars.v_datetime}'`, 'ref("navegacion_fabio_20250907")')}

@@ -1,0 +1,24 @@
+config {
+  type: "incremental",
+  name: "dim_post_evar41",
+  uniqueKey: ["id"],
+  tags: ["navigation"],
+  dependencies: ["pre_dim_post_evar41_unique"],
+  bigquery: {
+    labels: {
+      "entorno": "${dataform.projectConfig.vars.entorno}", 
+      "medio": "dataesp",
+      "owner": "nlozano-grupoprisa-com",
+      "pais": "es",
+      "proyecto": "${dataform.projectConfig.vars.proyecto}",
+      "un": "prisamedia"
+    }
+  },
+  description: "Identificador del medio enviado a GFK. Sirve para comparar los datos enviados en el tag de GFK con los enviados a Adobe Analytics",
+  columns: {
+    id: "Dimension hash",
+    value: "Identificador del medio enviado a GFK. Sirve para comparar los datos enviados en el tag de GFK con los enviados a Adobe Analytics"
+  }
+}
+
+${dim_post_evar41.query(`AND date <= '${dataform.projectConfig.vars.v_datetime}'`, 'ref("navegacion_fabio_20250907")')}

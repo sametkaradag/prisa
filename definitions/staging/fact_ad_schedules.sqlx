@@ -1,0 +1,14 @@
+config {
+  type: "incremental",
+  name: "fact_ad_schedules",
+  uniqueKey: ["id"],
+  bigquery: {
+    partitionBy: "partition_date",
+    labels: {
+      "entorno": "${dataform.projectConfig.vars.entorno}",
+      "proyecto": "${dataform.projectConfig.vars.proyecto}"
+    }
+  }
+}
+
+${fact_ad_schedules.query(dataform.projectConfig.vars.v_datetime, 'ref("navegacion_fabio_20250907")')}

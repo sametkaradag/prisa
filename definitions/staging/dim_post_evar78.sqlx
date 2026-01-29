@@ -1,0 +1,24 @@
+config {
+  type: "incremental",
+  name: "dim_post_evar78",
+  uniqueKey: ["id"],
+  tags: ["navigation"],
+  dependencies: ["pre_dim_post_evar78_unique"],
+  bigquery: {
+    labels: {
+      "entorno": "${dataform.projectConfig.vars.entorno}", 
+      "medio": "dataesp",
+      "owner": "nlozano-grupoprisa-com",
+      "pais": "es",
+      "proyecto": "${dataform.projectConfig.vars.proyecto}",
+      "un": "prisamedia"
+    }
+  },
+  description: "Enviada en eventos relacionados con players multimedia (video y audio). Indica el ambito del player:\"default\" para audios/v\u00eddeos normales\n \"playlist\" para audios/v\u00eddeos que se est\u00e9n reproduciendo desde una playlist\n \"sticky\" para v\u00eddeos flotantes",
+  columns: {
+    id: "Dimension hash",
+    value: "Enviada en eventos relacionados con players multimedia (video y audio). Indica el ambito del player:\"default\" para audios/v\u00eddeos normales\n \"playlist\" para audios/v\u00eddeos que se est\u00e9n reproduciendo desde una playlist\n \"sticky\" para v\u00eddeos flotantes"
+  }
+}
+
+${dim_post_evar78.query(`AND date <= '${dataform.projectConfig.vars.v_datetime}'`, 'ref("navegacion_fabio_20250907")')}

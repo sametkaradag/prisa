@@ -1,0 +1,10 @@
+config {
+  type: "assertion",
+  name: "fact_ad_schedules_fk_aemclickedassetid"
+}
+
+SELECT fk_aemclickedassetid
+FROM ${ref("fact_ad_schedules")} f
+LEFT JOIN ${ref("dim_aemclickedassetid")} d
+ON f.fk_aemclickedassetid = d.id
+WHERE d.id IS NULL

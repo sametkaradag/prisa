@@ -1,0 +1,10 @@
+config {
+  type: "assertion",
+  name: "fact_ad_schedules_fk_accept_language"
+}
+
+SELECT fk_accept_language
+FROM ${ref("fact_ad_schedules")} f
+LEFT JOIN ${ref("dim_accept_language")} d
+ON f.fk_accept_language = d.id
+WHERE d.id IS NULL

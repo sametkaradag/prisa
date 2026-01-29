@@ -1,0 +1,24 @@
+config {
+  type: "incremental",
+  name: "dim_post_sociallanguage",
+  uniqueKey: ["id"],
+  tags: ["navigation"],
+  dependencies: ["pre_dim_post_sociallanguage_unique"],
+  bigquery: {
+    labels: {
+      "entorno": "${dataform.projectConfig.vars.entorno}", 
+      "medio": "dataesp",
+      "owner": "nlozano-grupoprisa-com",
+      "pais": "es",
+      "proyecto": "${dataform.projectConfig.vars.proyecto}",
+      "un": "prisamedia"
+    }
+  },
+  description: "Idioma detectado en interacciones sociales.",
+  columns: {
+    id: "Dimension hash",
+    value: "Idioma detectado en interacciones sociales."
+  }
+}
+
+${dim_post_sociallanguage.query(`AND date <= '${dataform.projectConfig.vars.v_datetime}'`, 'ref("navegacion_fabio_20250907")')}

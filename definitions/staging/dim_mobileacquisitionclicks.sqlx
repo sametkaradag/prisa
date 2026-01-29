@@ -1,0 +1,24 @@
+config {
+  type: "incremental",
+  name: "dim_mobileacquisitionclicks",
+  uniqueKey: ["id"],
+  tags: ["navigation"],
+  dependencies: ["pre_dim_mobileacquisitionclicks_unique"],
+  bigquery: {
+    labels: {
+      "entorno": "${dataform.projectConfig.vars.entorno}", 
+      "medio": "dataesp",
+      "owner": "nlozano-grupoprisa-com",
+      "pais": "es",
+      "proyecto": "${dataform.projectConfig.vars.proyecto}",
+      "un": "prisamedia"
+    }
+  },
+  description: "N\u00famero de clics obtenidos a trav\u00e9s de campa\u00f1as de adquisici\u00f3n en dispositivos m\u00f3viles.",
+  columns: {
+    id: "Dimension hash",
+    value: "N\u00famero de clics obtenidos a trav\u00e9s de campa\u00f1as de adquisici\u00f3n en dispositivos m\u00f3viles."
+  }
+}
+
+${dim_mobileacquisitionclicks.query(`AND date <= '${dataform.projectConfig.vars.v_datetime}'`, 'ref("navegacion_fabio_20250907")')}

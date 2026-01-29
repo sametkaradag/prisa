@@ -1,0 +1,11 @@
+config {
+  type: "assertion",
+  name: "pre_dim_geo_city_unique"
+}
+
+SELECT
+  FARM_FINGERPRINT(LOWER(TRIM(geo_city))) AS id
+FROM ${ref("navegacion_fabio_20250907")}
+WHERE geo_city IS NOT NULL
+GROUP BY 1
+HAVING COUNT(*) > 1

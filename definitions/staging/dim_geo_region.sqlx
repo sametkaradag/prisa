@@ -1,0 +1,24 @@
+config {
+  type: "incremental",
+  name: "dim_geo_region",
+  uniqueKey: ["id"],
+  tags: ["navigation"],
+  dependencies: ["pre_dim_geo_region_unique"],
+  bigquery: {
+    labels: {
+      "entorno": "${dataform.projectConfig.vars.entorno}", 
+      "medio": "dataesp",
+      "owner": "nlozano-grupoprisa-com",
+      "pais": "es",
+      "proyecto": "${dataform.projectConfig.vars.proyecto}",
+      "un": "prisamedia"
+    }
+  },
+  description: "Regi\u00f3n/estado/provincia del visitante (geolocalizaci\u00f3n IP).",
+  columns: {
+    id: "Dimension hash",
+    value: "Regi\u00f3n/estado/provincia del visitante (geolocalizaci\u00f3n IP)."
+  }
+}
+
+${dim_geo_region.query(`AND date <= '${dataform.projectConfig.vars.v_datetime}'`, 'ref("navegacion_fabio_20250907")')}

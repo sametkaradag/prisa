@@ -1,0 +1,10 @@
+config {
+  type: "assertion",
+  name: "fact_ad_schedules_fk_mobilelaunches"
+}
+
+SELECT fk_mobilelaunches
+FROM ${ref("fact_ad_schedules")} f
+LEFT JOIN ${ref("dim_mobilelaunches")} d
+ON f.fk_mobilelaunches = d.id
+WHERE d.id IS NULL

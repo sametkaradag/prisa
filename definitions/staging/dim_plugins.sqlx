@@ -1,0 +1,24 @@
+config {
+  type: "incremental",
+  name: "dim_plugins",
+  uniqueKey: ["id"],
+  tags: ["navigation"],
+  dependencies: ["pre_dim_plugins_unique"],
+  bigquery: {
+    labels: {
+      "entorno": "${dataform.projectConfig.vars.entorno}", 
+      "medio": "dataesp",
+      "owner": "nlozano-grupoprisa-com",
+      "pais": "es",
+      "proyecto": "${dataform.projectConfig.vars.proyecto}",
+      "un": "prisamedia"
+    }
+  },
+  description: "Listado de plugins habilitados en el navegador del visitante.",
+  columns: {
+    id: "Dimension hash",
+    value: "Listado de plugins habilitados en el navegador del visitante."
+  }
+}
+
+${dim_plugins.query(`AND date <= '${dataform.projectConfig.vars.v_datetime}'`, 'ref("navegacion_fabio_20250907")')}

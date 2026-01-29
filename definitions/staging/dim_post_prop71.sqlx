@@ -1,0 +1,24 @@
+config {
+  type: "incremental",
+  name: "dim_post_prop71",
+  uniqueKey: ["id"],
+  tags: ["navigation"],
+  dependencies: ["pre_dim_post_prop71_unique"],
+  bigquery: {
+    labels: {
+      "entorno": "${dataform.projectConfig.vars.entorno}", 
+      "medio": "dataesp",
+      "owner": "nlozano-grupoprisa-com",
+      "pais": "es",
+      "proyecto": "${dataform.projectConfig.vars.proyecto}",
+      "un": "prisamedia"
+    }
+  },
+  description: "Inidica si la p\u00e1gina ha sido clonada de otra con el fin de reutilizarla en otra secci\u00f3n o edici\u00f3n, solo se usa en AS.",
+  columns: {
+    id: "Dimension hash",
+    value: "Inidica si la p\u00e1gina ha sido clonada de otra con el fin de reutilizarla en otra secci\u00f3n o edici\u00f3n, solo se usa en AS."
+  }
+}
+
+${dim_post_prop71.query(`AND date <= '${dataform.projectConfig.vars.v_datetime}'`, 'ref("navegacion_fabio_20250907")')}

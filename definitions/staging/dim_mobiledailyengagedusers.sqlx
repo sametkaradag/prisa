@@ -1,0 +1,24 @@
+config {
+  type: "incremental",
+  name: "dim_mobiledailyengagedusers",
+  uniqueKey: ["id"],
+  tags: ["navigation"],
+  dependencies: ["pre_dim_mobiledailyengagedusers_unique"],
+  bigquery: {
+    labels: {
+      "entorno": "${dataform.projectConfig.vars.entorno}", 
+      "medio": "dataesp",
+      "owner": "nlozano-grupoprisa-com",
+      "pais": "es",
+      "proyecto": "${dataform.projectConfig.vars.proyecto}",
+      "un": "prisamedia"
+    }
+  },
+  description: "N\u00famero de usuarios diarios que interactuaron activamente con la aplicaci\u00f3n m\u00f3vil.",
+  columns: {
+    id: "Dimension hash",
+    value: "N\u00famero de usuarios diarios que interactuaron activamente con la aplicaci\u00f3n m\u00f3vil."
+  }
+}
+
+${dim_mobiledailyengagedusers.query(`AND date <= '${dataform.projectConfig.vars.v_datetime}'`, 'ref("navegacion_fabio_20250907")')}

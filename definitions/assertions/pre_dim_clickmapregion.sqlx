@@ -1,0 +1,11 @@
+config {
+  type: "assertion",
+  name: "pre_dim_clickmapregion_unique"
+}
+
+SELECT
+  FARM_FINGERPRINT(LOWER(TRIM(clickmapregion))) AS id
+FROM ${ref("navegacion_fabio_20250907")}
+WHERE clickmapregion IS NOT NULL
+GROUP BY 1
+HAVING COUNT(*) > 1

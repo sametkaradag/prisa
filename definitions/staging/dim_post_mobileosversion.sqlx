@@ -1,0 +1,24 @@
+config {
+  type: "incremental",
+  name: "dim_post_mobileosversion",
+  uniqueKey: ["id"],
+  tags: ["navigation"],
+  dependencies: ["pre_dim_post_mobileosversion_unique"],
+  bigquery: {
+    labels: {
+      "entorno": "${dataform.projectConfig.vars.entorno}", 
+      "medio": "dataesp",
+      "owner": "nlozano-grupoprisa-com",
+      "pais": "es",
+      "proyecto": "${dataform.projectConfig.vars.proyecto}",
+      "un": "prisamedia"
+    }
+  },
+  description: "Versi\u00f3n del sistema operativo del dispositivo m\u00f3vil.",
+  columns: {
+    id: "Dimension hash",
+    value: "Versi\u00f3n del sistema operativo del dispositivo m\u00f3vil."
+  }
+}
+
+${dim_post_mobileosversion.query(`AND date <= '${dataform.projectConfig.vars.v_datetime}'`, 'ref("navegacion_fabio_20250907")')}

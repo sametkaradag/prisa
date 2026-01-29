@@ -1,0 +1,24 @@
+config {
+  type: "incremental",
+  name: "dim_post_evar156",
+  uniqueKey: ["id"],
+  tags: ["navigation"],
+  dependencies: ["pre_dim_post_evar156_unique"],
+  bigquery: {
+    labels: {
+      "entorno": "${dataform.projectConfig.vars.entorno}", 
+      "medio": "dataesp",
+      "owner": "nlozano-grupoprisa-com",
+      "pais": "es",
+      "proyecto": "${dataform.projectConfig.vars.proyecto}",
+      "un": "prisamedia"
+    }
+  },
+  description: "Para usuarios suscriptores se rellena con el listado de SKUs contratados por el usuario. En caso de ser an\u00f3nimo o registrado normal el valor ser\u00e1 \"no-suscriptor\"",
+  columns: {
+    id: "Dimension hash",
+    value: "Para usuarios suscriptores se rellena con el listado de SKUs contratados por el usuario. En caso de ser an\u00f3nimo o registrado normal el valor ser\u00e1 \"no-suscriptor\""
+  }
+}
+
+${dim_post_evar156.query(`AND date <= '${dataform.projectConfig.vars.v_datetime}'`, 'ref("navegacion_fabio_20250907")')}

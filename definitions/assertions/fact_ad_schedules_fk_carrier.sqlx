@@ -1,0 +1,10 @@
+config {
+  type: "assertion",
+  name: "fact_ad_schedules_fk_carrier"
+}
+
+SELECT fk_carrier
+FROM ${ref("fact_ad_schedules")} f
+LEFT JOIN ${ref("dim_carrier")} d
+ON f.fk_carrier = d.id
+WHERE d.id IS NULL

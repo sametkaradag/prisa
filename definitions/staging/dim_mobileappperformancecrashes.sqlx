@@ -1,0 +1,24 @@
+config {
+  type: "incremental",
+  name: "dim_mobileappperformancecrashes",
+  uniqueKey: ["id"],
+  tags: ["navigation"],
+  dependencies: ["pre_dim_mobileappperformancecrashes_unique"],
+  bigquery: {
+    labels: {
+      "entorno": "${dataform.projectConfig.vars.entorno}", 
+      "medio": "dataesp",
+      "owner": "nlozano-grupoprisa-com",
+      "pais": "es",
+      "proyecto": "${dataform.projectConfig.vars.proyecto}",
+      "un": "prisamedia"
+    }
+  },
+  description: "Cantidad de fallos (crashes) registrados en la aplicaci\u00f3n.",
+  columns: {
+    id: "Dimension hash",
+    value: "Cantidad de fallos (crashes) registrados en la aplicaci\u00f3n."
+  }
+}
+
+${dim_mobileappperformancecrashes.query(`AND date <= '${dataform.projectConfig.vars.v_datetime}'`, 'ref("navegacion_fabio_20250907")')}

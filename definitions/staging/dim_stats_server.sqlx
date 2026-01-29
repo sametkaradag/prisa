@@ -1,0 +1,24 @@
+config {
+  type: "incremental",
+  name: "dim_stats_server",
+  uniqueKey: ["id"],
+  tags: ["navigation"],
+  dependencies: ["pre_dim_stats_server_unique"],
+  bigquery: {
+    labels: {
+      "entorno": "${dataform.projectConfig.vars.entorno}", 
+      "medio": "dataesp",
+      "owner": "nlozano-grupoprisa-com",
+      "pais": "es",
+      "proyecto": "${dataform.projectConfig.vars.proyecto}",
+      "un": "prisamedia"
+    }
+  },
+  description: "Servidor que registr\u00f3 el hit.",
+  columns: {
+    id: "Dimension hash",
+    value: "Servidor que registr\u00f3 el hit."
+  }
+}
+
+${dim_stats_server.query(`AND date <= '${dataform.projectConfig.vars.v_datetime}'`, 'ref("navegacion_fabio_20250907")')}

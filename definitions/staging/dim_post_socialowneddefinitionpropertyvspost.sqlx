@@ -1,0 +1,24 @@
+config {
+  type: "incremental",
+  name: "dim_post_socialowneddefinitionpropertyvspost",
+  uniqueKey: ["id"],
+  tags: ["navigation"],
+  dependencies: ["pre_dim_post_socialowneddefinitionpropertyvspost_unique"],
+  bigquery: {
+    labels: {
+      "entorno": "${dataform.projectConfig.vars.entorno}", 
+      "medio": "dataesp",
+      "owner": "nlozano-grupoprisa-com",
+      "pais": "es",
+      "proyecto": "${dataform.projectConfig.vars.proyecto}",
+      "un": "prisamedia"
+    }
+  },
+  description: "Comparaci\u00f3n de m\u00e9tricas entre propiedad y app.",
+  columns: {
+    id: "Dimension hash",
+    value: "Comparaci\u00f3n de m\u00e9tricas entre propiedad y app."
+  }
+}
+
+${dim_post_socialowneddefinitionpropertyvspost.query(`AND date <= '${dataform.projectConfig.vars.v_datetime}'`, 'ref("navegacion_fabio_20250907")')}

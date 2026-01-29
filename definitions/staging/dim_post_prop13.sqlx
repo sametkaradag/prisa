@@ -1,0 +1,24 @@
+config {
+  type: "incremental",
+  name: "dim_post_prop13",
+  uniqueKey: ["id"],
+  tags: ["navigation"],
+  dependencies: ["pre_dim_post_prop13_unique"],
+  bigquery: {
+    labels: {
+      "entorno": "${dataform.projectConfig.vars.entorno}", 
+      "medio": "dataesp",
+      "owner": "nlozano-grupoprisa-com",
+      "pais": "es",
+      "proyecto": "${dataform.projectConfig.vars.proyecto}",
+      "un": "prisamedia"
+    }
+  },
+  description: "Nombre de la emisora de radio, en el caso de que sea emisora nacional se repite el nombre. Con barra baja, todo en min\u00fasculas y en el caso de Catalu\u00f1a: \"cataluna\". Por ejemplo para Las Palmas: ser_las_palmas y si es nacional: cadenaser",
+  columns: {
+    id: "Dimension hash",
+    value: "Nombre de la emisora de radio, en el caso de que sea emisora nacional se repite el nombre. Con barra baja, todo en min\u00fasculas y en el caso de Catalu\u00f1a: \"cataluna\". Por ejemplo para Las Palmas: ser_las_palmas y si es nacional: cadenaser"
+  }
+}
+
+${dim_post_prop13.query(`AND date <= '${dataform.projectConfig.vars.v_datetime}'`, 'ref("navegacion_fabio_20250907")')}

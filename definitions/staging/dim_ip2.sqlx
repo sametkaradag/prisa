@@ -1,0 +1,24 @@
+config {
+  type: "incremental",
+  name: "dim_ip2",
+  uniqueKey: ["id"],
+  tags: ["navigation"],
+  dependencies: ["pre_dim_ip2_unique"],
+  bigquery: {
+    labels: {
+      "entorno": "${dataform.projectConfig.vars.entorno}", 
+      "medio": "dataesp",
+      "owner": "nlozano-grupoprisa-com",
+      "pais": "es",
+      "proyecto": "${dataform.projectConfig.vars.proyecto}",
+      "un": "prisamedia"
+    }
+  },
+  description: "Direcci\u00f3n IP alternativa (para IPv6 o procesamiento interno).",
+  columns: {
+    id: "Dimension hash",
+    value: "Direcci\u00f3n IP alternativa (para IPv6 o procesamiento interno)."
+  }
+}
+
+${dim_ip2.query(`AND date <= '${dataform.projectConfig.vars.v_datetime}'`, 'ref("navegacion_fabio_20250907")')}

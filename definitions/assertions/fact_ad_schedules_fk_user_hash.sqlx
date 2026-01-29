@@ -1,0 +1,10 @@
+config {
+  type: "assertion",
+  name: "fact_ad_schedules_fk_user_hash"
+}
+
+SELECT fk_user_hash
+FROM ${ref("fact_ad_schedules")} f
+LEFT JOIN ${ref("dim_user_hash")} d
+ON f.fk_user_hash = d.id
+WHERE d.id IS NULL

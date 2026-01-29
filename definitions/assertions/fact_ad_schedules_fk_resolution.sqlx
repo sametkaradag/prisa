@@ -1,0 +1,10 @@
+config {
+  type: "assertion",
+  name: "fact_ad_schedules_fk_resolution"
+}
+
+SELECT fk_resolution
+FROM ${ref("fact_ad_schedules")} f
+LEFT JOIN ${ref("dim_resolution")} d
+ON f.fk_resolution = d.id
+WHERE d.id IS NULL

@@ -1,0 +1,11 @@
+config {
+  type: "assertion",
+  name: "pre_dim_post_socialproperty_deprecated_unique"
+}
+
+SELECT
+  FARM_FINGERPRINT(LOWER(TRIM(post_socialproperty_deprecated))) AS id
+FROM ${ref("navegacion_fabio_20250907")}
+WHERE post_socialproperty_deprecated IS NOT NULL
+GROUP BY 1
+HAVING COUNT(*) > 1

@@ -1,0 +1,24 @@
+config {
+  type: "incremental",
+  name: "dim_post_evar36",
+  uniqueKey: ["id"],
+  tags: ["navigation"],
+  dependencies: ["pre_dim_post_evar36_unique"],
+  bigquery: {
+    labels: {
+      "entorno": "${dataform.projectConfig.vars.entorno}", 
+      "medio": "dataesp",
+      "owner": "nlozano-grupoprisa-com",
+      "pais": "es",
+      "proyecto": "${dataform.projectConfig.vars.proyecto}",
+      "un": "prisamedia"
+    }
+  },
+  description: "Indica si el usuario est\u00e1 navegando an\u00f3nimo o logueado en AMP. La sesi\u00f3n no se sincroniza autom\u00e1ticamente con la de USUN, con lo que esta variable es distinta a la de logueado/an\u00f3nimo general (eVar22).",
+  columns: {
+    id: "Dimension hash",
+    value: "Indica si el usuario est\u00e1 navegando an\u00f3nimo o logueado en AMP. La sesi\u00f3n no se sincroniza autom\u00e1ticamente con la de USUN, con lo que esta variable es distinta a la de logueado/an\u00f3nimo general (eVar22)."
+  }
+}
+
+${dim_post_evar36.query(`AND date <= '${dataform.projectConfig.vars.v_datetime}'`, 'ref("navegacion_fabio_20250907")')}

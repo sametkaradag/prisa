@@ -1,0 +1,24 @@
+config {
+  type: "incremental",
+  name: "dim_post_socialterm",
+  uniqueKey: ["id"],
+  tags: ["navigation"],
+  dependencies: ["pre_dim_post_socialterm_unique"],
+  bigquery: {
+    labels: {
+      "entorno": "${dataform.projectConfig.vars.entorno}", 
+      "medio": "dataesp",
+      "owner": "nlozano-grupoprisa-com",
+      "pais": "es",
+      "proyecto": "${dataform.projectConfig.vars.proyecto}",
+      "un": "prisamedia"
+    }
+  },
+  description: "T\u00e9rmino o hashtag asociado a social.",
+  columns: {
+    id: "Dimension hash",
+    value: "T\u00e9rmino o hashtag asociado a social."
+  }
+}
+
+${dim_post_socialterm.query(`AND date <= '${dataform.projectConfig.vars.v_datetime}'`, 'ref("navegacion_fabio_20250907")')}

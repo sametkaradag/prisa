@@ -1,0 +1,24 @@
+config {
+  type: "incremental",
+  name: "dim_visit_keywords",
+  uniqueKey: ["id"],
+  tags: ["navigation"],
+  dependencies: ["pre_dim_visit_keywords_unique"],
+  bigquery: {
+    labels: {
+      "entorno": "${dataform.projectConfig.vars.entorno}", 
+      "medio": "dataesp",
+      "owner": "nlozano-grupoprisa-com",
+      "pais": "es",
+      "proyecto": "${dataform.projectConfig.vars.proyecto}",
+      "un": "prisamedia"
+    }
+  },
+  description: "Keywords utilizados en la visita.",
+  columns: {
+    id: "Dimension hash",
+    value: "Keywords utilizados en la visita."
+  }
+}
+
+${dim_visit_keywords.query(`AND date <= '${dataform.projectConfig.vars.v_datetime}'`, 'ref("navegacion_fabio_20250907")')}

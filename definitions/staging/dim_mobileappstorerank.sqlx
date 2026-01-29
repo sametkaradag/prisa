@@ -1,0 +1,24 @@
+config {
+  type: "incremental",
+  name: "dim_mobileappstorerank",
+  uniqueKey: ["id"],
+  tags: ["navigation"],
+  dependencies: ["pre_dim_mobileappstorerank_unique"],
+  bigquery: {
+    labels: {
+      "entorno": "${dataform.projectConfig.vars.entorno}", 
+      "medio": "dataesp",
+      "owner": "nlozano-grupoprisa-com",
+      "pais": "es",
+      "proyecto": "${dataform.projectConfig.vars.proyecto}",
+      "un": "prisamedia"
+    }
+  },
+  description: "Posici\u00f3n en la clasificaci\u00f3n general de la app store.",
+  columns: {
+    id: "Dimension hash",
+    value: "Posici\u00f3n en la clasificaci\u00f3n general de la app store."
+  }
+}
+
+${dim_mobileappstorerank.query(`AND date <= '${dataform.projectConfig.vars.v_datetime}'`, 'ref("navegacion_fabio_20250907")')}

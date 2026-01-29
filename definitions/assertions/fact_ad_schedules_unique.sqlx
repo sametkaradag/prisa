@@ -1,0 +1,9 @@
+config {
+  type: "assertion",
+  name: "fact_ad_schedules_unique"
+}
+
+SELECT id
+FROM ${ref("fact_ad_schedules")}
+GROUP BY 1
+HAVING COUNT(*) > 1

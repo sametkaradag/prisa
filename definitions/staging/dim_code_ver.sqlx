@@ -1,0 +1,24 @@
+config {
+  type: "incremental",
+  name: "dim_code_ver",
+  uniqueKey: ["id"],
+  tags: ["navigation"],
+  dependencies: ["pre_dim_code_ver_unique"],
+  bigquery: {
+    labels: {
+      "entorno": "${dataform.projectConfig.vars.entorno}", 
+      "medio": "dataesp",
+      "owner": "nlozano-grupoprisa-com",
+      "pais": "es",
+      "proyecto": "${dataform.projectConfig.vars.proyecto}",
+      "un": "prisamedia"
+    }
+  },
+  description: "Versi\u00f3n del c\u00f3digo de recopilaci\u00f3n (AppMeasurement).",
+  columns: {
+    id: "Dimension hash",
+    value: "Versi\u00f3n del c\u00f3digo de recopilaci\u00f3n (AppMeasurement)."
+  }
+}
+
+${dim_code_ver.query(`AND date <= '${dataform.projectConfig.vars.v_datetime}'`, 'ref("navegacion_fabio_20250907")')}

@@ -1,0 +1,24 @@
+config {
+  type: "incremental",
+  name: "dim_post_mobileresolution",
+  uniqueKey: ["id"],
+  tags: ["navigation"],
+  dependencies: ["pre_dim_post_mobileresolution_unique"],
+  bigquery: {
+    labels: {
+      "entorno": "${dataform.projectConfig.vars.entorno}", 
+      "medio": "dataesp",
+      "owner": "nlozano-grupoprisa-com",
+      "pais": "es",
+      "proyecto": "${dataform.projectConfig.vars.proyecto}",
+      "un": "prisamedia"
+    }
+  },
+  description: "Resoluci\u00f3n de la pantalla del dispositivo m\u00f3vil detectada despu\u00e9s del procesamiento.",
+  columns: {
+    id: "Dimension hash",
+    value: "Resoluci\u00f3n de la pantalla del dispositivo m\u00f3vil detectada despu\u00e9s del procesamiento."
+  }
+}
+
+${dim_post_mobileresolution.query(`AND date <= '${dataform.projectConfig.vars.v_datetime}'`, 'ref("navegacion_fabio_20250907")')}

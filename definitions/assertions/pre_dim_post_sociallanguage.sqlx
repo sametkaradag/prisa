@@ -1,0 +1,11 @@
+config {
+  type: "assertion",
+  name: "pre_dim_post_sociallanguage_unique"
+}
+
+SELECT
+  FARM_FINGERPRINT(LOWER(TRIM(post_sociallanguage))) AS id
+FROM ${ref("navegacion_fabio_20250907")}
+WHERE post_sociallanguage IS NOT NULL
+GROUP BY 1
+HAVING COUNT(*) > 1

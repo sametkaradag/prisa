@@ -1,0 +1,11 @@
+config {
+  type: "assertion",
+  name: "pre_dim_j_jscript_unique"
+}
+
+SELECT
+  FARM_FINGERPRINT(LOWER(TRIM(j_jscript))) AS id
+FROM ${ref("navegacion_fabio_20250907")}
+WHERE j_jscript IS NOT NULL
+GROUP BY 1
+HAVING COUNT(*) > 1

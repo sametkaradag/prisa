@@ -1,0 +1,24 @@
+config {
+  type: "incremental",
+  name: "dim_clickmappage",
+  uniqueKey: ["id"],
+  tags: ["navigation"],
+  dependencies: ["pre_dim_clickmappage_unique"],
+  bigquery: {
+    labels: {
+      "entorno": "${dataform.projectConfig.vars.entorno}", 
+      "medio": "dataesp",
+      "owner": "nlozano-grupoprisa-com",
+      "pais": "es",
+      "proyecto": "${dataform.projectConfig.vars.proyecto}",
+      "un": "prisamedia"
+    }
+  },
+  description: "P\u00e1gina donde se registr\u00f3 el clic en el ClickMap.",
+  columns: {
+    id: "Dimension hash",
+    value: "P\u00e1gina donde se registr\u00f3 el clic en el ClickMap."
+  }
+}
+
+${dim_clickmappage.query(`AND date <= '${dataform.projectConfig.vars.v_datetime}'`, 'ref("navegacion_fabio_20250907")')}

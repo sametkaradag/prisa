@@ -1,0 +1,24 @@
+config {
+  type: "incremental",
+  name: "dim_post_prop19",
+  uniqueKey: ["id"],
+  tags: ["navigation"],
+  dependencies: ["pre_dim_post_prop19_unique"],
+  bigquery: {
+    labels: {
+      "entorno": "${dataform.projectConfig.vars.entorno}", 
+      "medio": "dataesp",
+      "owner": "nlozano-grupoprisa-com",
+      "pais": "es",
+      "proyecto": "${dataform.projectConfig.vars.proyecto}",
+      "un": "prisamedia"
+    }
+  },
+  description: "Medio de comunicaci\u00f3n de la p\u00e1gina actual. Dimensi\u00f3n clave para la creaci\u00f3n de las Report Suite Virtuales.",
+  columns: {
+    id: "Dimension hash",
+    value: "Medio de comunicaci\u00f3n de la p\u00e1gina actual. Dimensi\u00f3n clave para la creaci\u00f3n de las Report Suite Virtuales."
+  }
+}
+
+${dim_post_prop19.query(`AND date <= '${dataform.projectConfig.vars.v_datetime}'`, 'ref("navegacion_fabio_20250907")')}

@@ -1,0 +1,10 @@
+config {
+  type: "assertion",
+  name: "fact_ad_schedules_fk_post_clickregion"
+}
+
+SELECT fk_post_clickregion
+FROM ${ref("fact_ad_schedules")} f
+LEFT JOIN ${ref("dim_post_clickregion")} d
+ON f.fk_post_clickregion = d.id
+WHERE d.id IS NULL

@@ -1,0 +1,24 @@
+config {
+  type: "incremental",
+  name: "dim_mobilebeaconmajor",
+  uniqueKey: ["id"],
+  tags: ["navigation"],
+  dependencies: ["pre_dim_mobilebeaconmajor_unique"],
+  bigquery: {
+    labels: {
+      "entorno": "${dataform.projectConfig.vars.entorno}", 
+      "medio": "dataesp",
+      "owner": "nlozano-grupoprisa-com",
+      "pais": "es",
+      "proyecto": "${dataform.projectConfig.vars.proyecto}",
+      "un": "prisamedia"
+    }
+  },
+  description: "ID mayor del beacon Bluetooth utilizado para geolocalizaci\u00f3n/segmentaci\u00f3n.",
+  columns: {
+    id: "Dimension hash",
+    value: "ID mayor del beacon Bluetooth utilizado para geolocalizaci\u00f3n/segmentaci\u00f3n."
+  }
+}
+
+${dim_mobilebeaconmajor.query(`AND date <= '${dataform.projectConfig.vars.v_datetime}'`, 'ref("navegacion_fabio_20250907")')}

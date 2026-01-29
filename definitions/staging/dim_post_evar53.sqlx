@@ -1,0 +1,24 @@
+config {
+  type: "incremental",
+  name: "dim_post_evar53",
+  uniqueKey: ["id"],
+  tags: ["navigation"],
+  dependencies: ["pre_dim_post_evar53_unique"],
+  bigquery: {
+    labels: {
+      "entorno": "${dataform.projectConfig.vars.entorno}", 
+      "medio": "dataesp",
+      "owner": "nlozano-grupoprisa-com",
+      "pais": "es",
+      "proyecto": "${dataform.projectConfig.vars.proyecto}",
+      "un": "prisamedia"
+    }
+  },
+  description: "URL Canonical de la p\u00e1gina. Es la URL utilizada para SEO para evitar contenido duplicado. Est\u00e1 limpia de par\u00e1metros, pero no siempre coincide con la URL actual. En p\u00e1ginas duplicadas la URL canonical es la misma, ejemplo: hemeroteca.",
+  columns: {
+    id: "Dimension hash",
+    value: "URL Canonical de la p\u00e1gina. Es la URL utilizada para SEO para evitar contenido duplicado. Est\u00e1 limpia de par\u00e1metros, pero no siempre coincide con la URL actual. En p\u00e1ginas duplicadas la URL canonical es la misma, ejemplo: hemeroteca."
+  }
+}
+
+${dim_post_evar53.query(`AND date <= '${dataform.projectConfig.vars.v_datetime}'`, 'ref("navegacion_fabio_20250907")')}

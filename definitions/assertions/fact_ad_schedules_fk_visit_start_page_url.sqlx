@@ -1,0 +1,10 @@
+config {
+  type: "assertion",
+  name: "fact_ad_schedules_fk_visit_start_page_url"
+}
+
+SELECT fk_visit_start_page_url
+FROM ${ref("fact_ad_schedules")} f
+LEFT JOIN ${ref("dim_visit_start_page_url")} d
+ON f.fk_visit_start_page_url = d.id
+WHERE d.id IS NULL

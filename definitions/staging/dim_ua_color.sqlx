@@ -1,0 +1,24 @@
+config {
+  type: "incremental",
+  name: "dim_ua_color",
+  uniqueKey: ["id"],
+  tags: ["navigation"],
+  dependencies: ["pre_dim_ua_color_unique"],
+  bigquery: {
+    labels: {
+      "entorno": "${dataform.projectConfig.vars.entorno}", 
+      "medio": "dataesp",
+      "owner": "nlozano-grupoprisa-com",
+      "pais": "es",
+      "proyecto": "${dataform.projectConfig.vars.proyecto}",
+      "un": "prisamedia"
+    }
+  },
+  description: "Color reportado del navegador o dispositivo.",
+  columns: {
+    id: "Dimension hash",
+    value: "Color reportado del navegador o dispositivo."
+  }
+}
+
+${dim_ua_color.query(`AND date <= '${dataform.projectConfig.vars.v_datetime}'`, 'ref("navegacion_fabio_20250907")')}

@@ -1,0 +1,11 @@
+config {
+  type: "assertion",
+  name: "pre_dim_mobileavgprevsessionlength_unique"
+}
+
+SELECT
+  FARM_FINGERPRINT(LOWER(TRIM(mobileavgprevsessionlength))) AS id
+FROM ${ref("navegacion_fabio_20250907")}
+WHERE mobileavgprevsessionlength IS NOT NULL
+GROUP BY 1
+HAVING COUNT(*) > 1

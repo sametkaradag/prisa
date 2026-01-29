@@ -1,0 +1,24 @@
+config {
+  type: "incremental",
+  name: "dim_post_evar168",
+  uniqueKey: ["id"],
+  tags: ["navigation"],
+  dependencies: ["pre_dim_post_evar168_unique"],
+  bigquery: {
+    labels: {
+      "entorno": "${dataform.projectConfig.vars.entorno}", 
+      "medio": "dataesp",
+      "owner": "nlozano-grupoprisa-com",
+      "pais": "es",
+      "proyecto": "${dataform.projectConfig.vars.proyecto}",
+      "un": "prisamedia"
+    }
+  },
+  description: "No usada en PRISA Noticias",
+  columns: {
+    id: "Dimension hash",
+    value: "No usada en PRISA Noticias"
+  }
+}
+
+${dim_post_evar168.query(`AND date <= '${dataform.projectConfig.vars.v_datetime}'`, 'ref("navegacion_fabio_20250907")')}

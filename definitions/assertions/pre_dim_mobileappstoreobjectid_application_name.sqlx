@@ -1,0 +1,11 @@
+config {
+  type: "assertion",
+  name: "pre_dim_mobileappstoreobjectid_application_name_unique"
+}
+
+SELECT
+  FARM_FINGERPRINT(LOWER(TRIM(mobileappstoreobjectid.application-name))) AS id
+FROM ${ref("navegacion_fabio_20250907")}
+WHERE mobileappstoreobjectid.application-name IS NOT NULL
+GROUP BY 1
+HAVING COUNT(*) > 1

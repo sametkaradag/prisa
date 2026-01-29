@@ -1,0 +1,24 @@
+config {
+  type: "incremental",
+  name: "dim_post_prop34",
+  uniqueKey: ["id"],
+  tags: ["navigation"],
+  dependencies: ["pre_dim_post_prop34_unique"],
+  bigquery: {
+    labels: {
+      "entorno": "${dataform.projectConfig.vars.entorno}", 
+      "medio": "dataesp",
+      "owner": "nlozano-grupoprisa-com",
+      "pais": "es",
+      "proyecto": "${dataform.projectConfig.vars.proyecto}",
+      "un": "prisamedia"
+    }
+  },
+  description: "Identificador \u00fanico de usuario interno (PUCI). Valor \u00fanico para todo PRISA Noticias. Su uso es poco recomendable desde Workspace ya que es muy propensa al Low-Traffic. Es una dimensi\u00f3n clave a nivel DATA para el cruce de informaci\u00f3n entre fuentes.",
+  columns: {
+    id: "Dimension hash",
+    value: "Identificador \u00fanico de usuario interno (PUCI). Valor \u00fanico para todo PRISA Noticias. Su uso es poco recomendable desde Workspace ya que es muy propensa al Low-Traffic. Es una dimensi\u00f3n clave a nivel DATA para el cruce de informaci\u00f3n entre fuentes."
+  }
+}
+
+${dim_post_prop34.query(`AND date <= '${dataform.projectConfig.vars.v_datetime}'`, 'ref("navegacion_fabio_20250907")')}

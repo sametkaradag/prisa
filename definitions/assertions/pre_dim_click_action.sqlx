@@ -1,0 +1,11 @@
+config {
+  type: "assertion",
+  name: "pre_dim_click_action_unique"
+}
+
+SELECT
+  FARM_FINGERPRINT(LOWER(TRIM(click_action))) AS id
+FROM ${ref("navegacion_fabio_20250907")}
+WHERE click_action IS NOT NULL
+GROUP BY 1
+HAVING COUNT(*) > 1

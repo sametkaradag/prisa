@@ -1,0 +1,11 @@
+config {
+  type: "assertion",
+  name: "pre_dim_mobiledayssincelastupgrade_unique"
+}
+
+SELECT
+  FARM_FINGERPRINT(LOWER(TRIM(mobiledayssincelastupgrade))) AS id
+FROM ${ref("navegacion_fabio_20250907")}
+WHERE mobiledayssincelastupgrade IS NOT NULL
+GROUP BY 1
+HAVING COUNT(*) > 1

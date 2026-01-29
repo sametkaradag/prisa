@@ -1,0 +1,24 @@
+config {
+  type: "incremental",
+  name: "dim_mobileappstoreratingdivisor",
+  uniqueKey: ["id"],
+  tags: ["navigation"],
+  dependencies: ["pre_dim_mobileappstoreratingdivisor_unique"],
+  bigquery: {
+    labels: {
+      "entorno": "${dataform.projectConfig.vars.entorno}", 
+      "medio": "dataesp",
+      "owner": "nlozano-grupoprisa-com",
+      "pais": "es",
+      "proyecto": "${dataform.projectConfig.vars.proyecto}",
+      "un": "prisamedia"
+    }
+  },
+  description: "Valor divisor usado para calcular la calificaci\u00f3n promedio.",
+  columns: {
+    id: "Dimension hash",
+    value: "Valor divisor usado para calcular la calificaci\u00f3n promedio."
+  }
+}
+
+${dim_mobileappstoreratingdivisor.query(`AND date <= '${dataform.projectConfig.vars.v_datetime}'`, 'ref("navegacion_fabio_20250907")')}

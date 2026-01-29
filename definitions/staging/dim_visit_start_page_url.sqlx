@@ -1,0 +1,24 @@
+config {
+  type: "incremental",
+  name: "dim_visit_start_page_url",
+  uniqueKey: ["id"],
+  tags: ["navigation"],
+  dependencies: ["pre_dim_visit_start_page_url_unique"],
+  bigquery: {
+    labels: {
+      "entorno": "${dataform.projectConfig.vars.entorno}", 
+      "medio": "dataesp",
+      "owner": "nlozano-grupoprisa-com",
+      "pais": "es",
+      "proyecto": "${dataform.projectConfig.vars.proyecto}",
+      "un": "prisamedia"
+    }
+  },
+  description: "URL de la p\u00e1gina inicial de la visita.",
+  columns: {
+    id: "Dimension hash",
+    value: "URL de la p\u00e1gina inicial de la visita."
+  }
+}
+
+${dim_visit_start_page_url.query(`AND date <= '${dataform.projectConfig.vars.v_datetime}'`, 'ref("navegacion_fabio_20250907")')}

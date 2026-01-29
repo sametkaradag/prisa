@@ -1,0 +1,11 @@
+config {
+  type: "assertion",
+  name: "pre_dim_post_clickmaplinkbyregion_unique"
+}
+
+SELECT
+  FARM_FINGERPRINT(LOWER(TRIM(post_clickmaplinkbyregion))) AS id
+FROM ${ref("navegacion_fabio_20250907")}
+WHERE post_clickmaplinkbyregion IS NOT NULL
+GROUP BY 1
+HAVING COUNT(*) > 1

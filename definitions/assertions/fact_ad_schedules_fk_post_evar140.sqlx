@@ -1,0 +1,10 @@
+config {
+  type: "assertion",
+  name: "fact_ad_schedules_fk_post_evar140"
+}
+
+SELECT fk_post_evar140
+FROM ${ref("fact_ad_schedules")} f
+LEFT JOIN ${ref("dim_post_evar140")} d
+ON f.fk_post_evar140 = d.id
+WHERE d.id IS NULL

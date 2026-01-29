@@ -1,0 +1,24 @@
+config {
+  type: "incremental",
+  name: "dim_post_prop14",
+  uniqueKey: ["id"],
+  tags: ["navigation"],
+  dependencies: ["pre_dim_post_prop14_unique"],
+  bigquery: {
+    labels: {
+      "entorno": "${dataform.projectConfig.vars.entorno}", 
+      "medio": "dataesp",
+      "owner": "nlozano-grupoprisa-com",
+      "pais": "es",
+      "proyecto": "${dataform.projectConfig.vars.proyecto}",
+      "un": "prisamedia"
+    }
+  },
+  description: "Pa\u00eds de origen del medio de comunicaci\u00f3n. Para AS y EP siempre ser\u00e1 \"espa\u00f1a\". Para radio hay productos multipa\u00eds y se segregan con esta variable, por ejemplo paises de LOS40: espa\u00f1a, colombia, chile...",
+  columns: {
+    id: "Dimension hash",
+    value: "Pa\u00eds de origen del medio de comunicaci\u00f3n. Para AS y EP siempre ser\u00e1 \"espa\u00f1a\". Para radio hay productos multipa\u00eds y se segregan con esta variable, por ejemplo paises de LOS40: espa\u00f1a, colombia, chile..."
+  }
+}
+
+${dim_post_prop14.query(`AND date <= '${dataform.projectConfig.vars.v_datetime}'`, 'ref("navegacion_fabio_20250907")')}

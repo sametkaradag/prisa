@@ -1,0 +1,24 @@
+config {
+  type: "incremental",
+  name: "dim_post_evar105",
+  uniqueKey: ["id"],
+  tags: ["navigation"],
+  dependencies: ["pre_dim_post_evar105_unique"],
+  bigquery: {
+    labels: {
+      "entorno": "${dataform.projectConfig.vars.entorno}", 
+      "medio": "dataesp",
+      "owner": "nlozano-grupoprisa-com",
+      "pais": "es",
+      "proyecto": "${dataform.projectConfig.vars.proyecto}",
+      "un": "prisamedia"
+    }
+  },
+  description: "Indica el tipo de lectura de Data Layer de p\u00e1gina: direct (lectura directa, no es necesario esperar), event (sincronizado mediante evento, el marcado espera a un evento para poder leerlo), timeout (tiempo m\u00e1ximo de espera al Data Layer expirado), no-needed (no es necesario sincronizarse con el Data Layer)",
+  columns: {
+    id: "Dimension hash",
+    value: "Indica el tipo de lectura de Data Layer de p\u00e1gina: direct (lectura directa, no es necesario esperar), event (sincronizado mediante evento, el marcado espera a un evento para poder leerlo), timeout (tiempo m\u00e1ximo de espera al Data Layer expirado), no-needed (no es necesario sincronizarse con el Data Layer)"
+  }
+}
+
+${dim_post_evar105.query(`AND date <= '${dataform.projectConfig.vars.v_datetime}'`, 'ref("navegacion_fabio_20250907")')}

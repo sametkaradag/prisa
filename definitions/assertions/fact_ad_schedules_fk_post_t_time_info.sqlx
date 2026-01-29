@@ -1,0 +1,10 @@
+config {
+  type: "assertion",
+  name: "fact_ad_schedules_fk_post_t_time_info"
+}
+
+SELECT fk_post_t_time_info
+FROM ${ref("fact_ad_schedules")} f
+LEFT JOIN ${ref("dim_post_t_time_info")} d
+ON f.fk_post_t_time_info = d.id
+WHERE d.id IS NULL

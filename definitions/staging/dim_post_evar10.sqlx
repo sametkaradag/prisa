@@ -1,0 +1,24 @@
+config {
+  type: "incremental",
+  name: "dim_post_evar10",
+  uniqueKey: ["id"],
+  tags: ["navigation"],
+  dependencies: ["pre_dim_post_evar10_unique"],
+  bigquery: {
+    labels: {
+      "entorno": "${dataform.projectConfig.vars.entorno}", 
+      "medio": "dataesp",
+      "owner": "nlozano-grupoprisa-com",
+      "pais": "es",
+      "proyecto": "${dataform.projectConfig.vars.proyecto}",
+      "un": "prisamedia"
+    }
+  },
+  description: "Las palabras que tiene el cuerpo del art\u00edculos, por debajo de 100 palabras se env\u00edan en un informe espec\u00edfico de posicionamiento SEO.",
+  columns: {
+    id: "Dimension hash",
+    value: "Las palabras que tiene el cuerpo del art\u00edculos, por debajo de 100 palabras se env\u00edan en un informe espec\u00edfico de posicionamiento SEO."
+  }
+}
+
+${dim_post_evar10.query(`AND date <= '${dataform.projectConfig.vars.v_datetime}'`, 'ref("navegacion_fabio_20250907")')}

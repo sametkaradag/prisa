@@ -1,0 +1,24 @@
+config {
+  type: "incremental",
+  name: "dim_mobileappstoreobjectid_app_store_user",
+  uniqueKey: ["id"],
+  tags: ["navigation"],
+  dependencies: ["pre_dim_mobileappstoreobjectid_app_store_user_unique"],
+  bigquery: {
+    labels: {
+      "entorno": "${dataform.projectConfig.vars.entorno}", 
+      "medio": "dataesp",
+      "owner": "nlozano-grupoprisa-com",
+      "pais": "es",
+      "proyecto": "${dataform.projectConfig.vars.proyecto}",
+      "un": "prisamedia"
+    }
+  },
+  description: "Nombre o identificador del usuario que realiz\u00f3 la acci\u00f3n en la app store.",
+  columns: {
+    id: "Dimension hash",
+    value: "Nombre o identificador del usuario que realiz\u00f3 la acci\u00f3n en la app store."
+  }
+}
+
+${dim_mobileappstoreobjectid_app_store_user.query(`AND date <= '${dataform.projectConfig.vars.v_datetime}'`, 'ref("navegacion_fabio_20250907")')}

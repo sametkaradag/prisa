@@ -1,0 +1,24 @@
+config {
+  type: "incremental",
+  name: "dim_post_evar100",
+  uniqueKey: ["id"],
+  tags: ["navigation"],
+  dependencies: ["pre_dim_post_evar100_unique"],
+  bigquery: {
+    labels: {
+      "entorno": "${dataform.projectConfig.vars.entorno}", 
+      "medio": "dataesp",
+      "owner": "nlozano-grupoprisa-com",
+      "pais": "es",
+      "proyecto": "${dataform.projectConfig.vars.proyecto}",
+      "un": "prisamedia"
+    }
+  },
+  description: "Indica la fecha de publicaci\u00f3n de la noticia, es diferente a la fecha de creaci\u00f3n. En formato YYYY/MM/DD.",
+  columns: {
+    id: "Dimension hash",
+    value: "Indica la fecha de publicaci\u00f3n de la noticia, es diferente a la fecha de creaci\u00f3n. En formato YYYY/MM/DD."
+  }
+}
+
+${dim_post_evar100.query(`AND date <= '${dataform.projectConfig.vars.v_datetime}'`, 'ref("navegacion_fabio_20250907")')}

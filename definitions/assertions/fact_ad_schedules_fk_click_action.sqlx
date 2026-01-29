@@ -1,0 +1,10 @@
+config {
+  type: "assertion",
+  name: "fact_ad_schedules_fk_click_action"
+}
+
+SELECT fk_click_action
+FROM ${ref("fact_ad_schedules")} f
+LEFT JOIN ${ref("dim_click_action")} d
+ON f.fk_click_action = d.id
+WHERE d.id IS NULL

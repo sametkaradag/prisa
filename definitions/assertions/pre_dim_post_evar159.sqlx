@@ -1,0 +1,11 @@
+config {
+  type: "assertion",
+  name: "pre_dim_post_evar159_unique"
+}
+
+SELECT
+  FARM_FINGERPRINT(LOWER(TRIM(post_evar159))) AS id
+FROM ${ref("navegacion_fabio_20250907")}
+WHERE post_evar159 IS NOT NULL
+GROUP BY 1
+HAVING COUNT(*) > 1

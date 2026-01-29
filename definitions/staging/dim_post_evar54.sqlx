@@ -1,0 +1,24 @@
+config {
+  type: "incremental",
+  name: "dim_post_evar54",
+  uniqueKey: ["id"],
+  tags: ["navigation"],
+  dependencies: ["pre_dim_post_evar54_unique"],
+  bigquery: {
+    labels: {
+      "entorno": "${dataform.projectConfig.vars.entorno}", 
+      "medio": "dataesp",
+      "owner": "nlozano-grupoprisa-com",
+      "pais": "es",
+      "proyecto": "${dataform.projectConfig.vars.proyecto}",
+      "un": "prisamedia"
+    }
+  },
+  description: "Se rellena con el valor del par\u00e1metro \"rel\" de la URL. Solamente si viene el par\u00e1metro en la misma. Su uso est\u00e1 destinado a medir tr\u00e1fico interno entre distintos m\u00f3dulos: recomendadores, men\u00fas, m\u00f3dulos de cross-linking.",
+  columns: {
+    id: "Dimension hash",
+    value: "Se rellena con el valor del par\u00e1metro \"rel\" de la URL. Solamente si viene el par\u00e1metro en la misma. Su uso est\u00e1 destinado a medir tr\u00e1fico interno entre distintos m\u00f3dulos: recomendadores, men\u00fas, m\u00f3dulos de cross-linking."
+  }
+}
+
+${dim_post_evar54.query(`AND date <= '${dataform.projectConfig.vars.v_datetime}'`, 'ref("navegacion_fabio_20250907")')}

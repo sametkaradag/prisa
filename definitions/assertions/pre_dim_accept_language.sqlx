@@ -1,0 +1,11 @@
+config {
+  type: "assertion",
+  name: "pre_dim_accept_language_unique"
+}
+
+SELECT
+  FARM_FINGERPRINT(LOWER(TRIM(accept_language))) AS id
+FROM ${ref("navegacion_fabio_20250907")}
+WHERE accept_language IS NOT NULL
+GROUP BY 1
+HAVING COUNT(*) > 1

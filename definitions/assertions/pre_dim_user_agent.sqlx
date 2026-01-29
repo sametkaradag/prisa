@@ -1,0 +1,11 @@
+config {
+  type: "assertion",
+  name: "pre_dim_user_agent_unique"
+}
+
+SELECT
+  FARM_FINGERPRINT(LOWER(TRIM(user_agent))) AS id
+FROM ${ref("navegacion_fabio_20250907")}
+WHERE user_agent IS NOT NULL
+GROUP BY 1
+HAVING COUNT(*) > 1

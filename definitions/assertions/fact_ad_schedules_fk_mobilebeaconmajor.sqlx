@@ -1,0 +1,10 @@
+config {
+  type: "assertion",
+  name: "fact_ad_schedules_fk_mobilebeaconmajor"
+}
+
+SELECT fk_mobilebeaconmajor
+FROM ${ref("fact_ad_schedules")} f
+LEFT JOIN ${ref("dim_mobilebeaconmajor")} d
+ON f.fk_mobilebeaconmajor = d.id
+WHERE d.id IS NULL

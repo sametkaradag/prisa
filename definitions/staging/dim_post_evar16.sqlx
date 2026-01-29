@@ -1,0 +1,24 @@
+config {
+  type: "incremental",
+  name: "dim_post_evar16",
+  uniqueKey: ["id"],
+  tags: ["navigation"],
+  dependencies: ["pre_dim_post_evar16_unique"],
+  bigquery: {
+    labels: {
+      "entorno": "${dataform.projectConfig.vars.entorno}", 
+      "medio": "dataesp",
+      "owner": "nlozano-grupoprisa-com",
+      "pais": "es",
+      "proyecto": "${dataform.projectConfig.vars.proyecto}",
+      "un": "prisamedia"
+    }
+  },
+  description: "Texto de b\u00fasqueda en el buscador interno. Solamente se env\u00eda en las p\u00e1ginas vistas/eventos del buscador.",
+  columns: {
+    id: "Dimension hash",
+    value: "Texto de b\u00fasqueda en el buscador interno. Solamente se env\u00eda en las p\u00e1ginas vistas/eventos del buscador."
+  }
+}
+
+${dim_post_evar16.query(`AND date <= '${dataform.projectConfig.vars.v_datetime}'`, 'ref("navegacion_fabio_20250907")')}

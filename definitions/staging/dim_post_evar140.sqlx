@@ -1,0 +1,24 @@
+config {
+  type: "incremental",
+  name: "dim_post_evar140",
+  uniqueKey: ["id"],
+  tags: ["navigation"],
+  dependencies: ["pre_dim_post_evar140_unique"],
+  bigquery: {
+    labels: {
+      "entorno": "${dataform.projectConfig.vars.entorno}", 
+      "medio": "dataesp",
+      "owner": "nlozano-grupoprisa-com",
+      "pais": "es",
+      "proyecto": "${dataform.projectConfig.vars.proyecto}",
+      "un": "prisamedia"
+    }
+  },
+  description: "Se recoge la secci\u00f3n de un programa, por ejemplo: hoy_por_hoy>la_firma_de_angels",
+  columns: {
+    id: "Dimension hash",
+    value: "Se recoge la secci\u00f3n de un programa, por ejemplo: hoy_por_hoy>la_firma_de_angels"
+  }
+}
+
+${dim_post_evar140.query(`AND date <= '${dataform.projectConfig.vars.v_datetime}'`, 'ref("navegacion_fabio_20250907")')}

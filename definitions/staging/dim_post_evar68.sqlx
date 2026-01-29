@@ -1,0 +1,24 @@
+config {
+  type: "incremental",
+  name: "dim_post_evar68",
+  uniqueKey: ["id"],
+  tags: ["navigation"],
+  dependencies: ["pre_dim_post_evar68_unique"],
+  bigquery: {
+    labels: {
+      "entorno": "${dataform.projectConfig.vars.entorno}", 
+      "medio": "dataesp",
+      "owner": "nlozano-grupoprisa-com",
+      "pais": "es",
+      "proyecto": "${dataform.projectConfig.vars.proyecto}",
+      "un": "prisamedia"
+    }
+  },
+  description: "Enviada en eventos de clicks en enlaces o descargas. Se rellena con la URL de destino del enlace. Tanto para eventos de clicks en enlaces internos como externos.",
+  columns: {
+    id: "Dimension hash",
+    value: "Enviada en eventos de clicks en enlaces o descargas. Se rellena con la URL de destino del enlace. Tanto para eventos de clicks en enlaces internos como externos."
+  }
+}
+
+${dim_post_evar68.query(`AND date <= '${dataform.projectConfig.vars.v_datetime}'`, 'ref("navegacion_fabio_20250907")')}

@@ -1,0 +1,24 @@
+config {
+  type: "incremental",
+  name: "dim_mobileappstoreoneoffrevenue",
+  uniqueKey: ["id"],
+  tags: ["navigation"],
+  dependencies: ["pre_dim_mobileappstoreoneoffrevenue_unique"],
+  bigquery: {
+    labels: {
+      "entorno": "${dataform.projectConfig.vars.entorno}", 
+      "medio": "dataesp",
+      "owner": "nlozano-grupoprisa-com",
+      "pais": "es",
+      "proyecto": "${dataform.projectConfig.vars.proyecto}",
+      "un": "prisamedia"
+    }
+  },
+  description: "Ingresos generados por compras \u00fanicas (no recurrentes) en la app store.",
+  columns: {
+    id: "Dimension hash",
+    value: "Ingresos generados por compras \u00fanicas (no recurrentes) en la app store."
+  }
+}
+
+${dim_mobileappstoreoneoffrevenue.query(`AND date <= '${dataform.projectConfig.vars.v_datetime}'`, 'ref("navegacion_fabio_20250907")')}

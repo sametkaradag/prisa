@@ -1,0 +1,24 @@
+config {
+  type: "incremental",
+  name: "dim_post_evar187",
+  uniqueKey: ["id"],
+  tags: ["navigation"],
+  dependencies: ["pre_dim_post_evar187_unique"],
+  bigquery: {
+    labels: {
+      "entorno": "${dataform.projectConfig.vars.entorno}", 
+      "medio": "dataesp",
+      "owner": "nlozano-grupoprisa-com",
+      "pais": "es",
+      "proyecto": "${dataform.projectConfig.vars.proyecto}",
+      "un": "prisamedia"
+    }
+  },
+  description: "Para las stories, indica el tipo de carga (manual, auto o init) de la story actual",
+  columns: {
+    id: "Dimension hash",
+    value: "Para las stories, indica el tipo de carga (manual, auto o init) de la story actual"
+  }
+}
+
+${dim_post_evar187.query(`AND date <= '${dataform.projectConfig.vars.v_datetime}'`, 'ref("navegacion_fabio_20250907")')}

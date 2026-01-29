@@ -1,0 +1,11 @@
+config {
+  type: "assertion",
+  name: "pre_dim_mobilerelaunchcampaigncontent_unique"
+}
+
+SELECT
+  FARM_FINGERPRINT(LOWER(TRIM(mobilerelaunchcampaigncontent))) AS id
+FROM ${ref("navegacion_fabio_20250907")}
+WHERE mobilerelaunchcampaigncontent IS NOT NULL
+GROUP BY 1
+HAVING COUNT(*) > 1

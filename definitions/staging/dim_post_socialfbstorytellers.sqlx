@@ -1,0 +1,24 @@
+config {
+  type: "incremental",
+  name: "dim_post_socialfbstorytellers",
+  uniqueKey: ["id"],
+  tags: ["navigation"],
+  dependencies: ["pre_dim_post_socialfbstorytellers_unique"],
+  bigquery: {
+    labels: {
+      "entorno": "${dataform.projectConfig.vars.entorno}", 
+      "medio": "dataesp",
+      "owner": "nlozano-grupoprisa-com",
+      "pais": "es",
+      "proyecto": "${dataform.projectConfig.vars.proyecto}",
+      "un": "prisamedia"
+    }
+  },
+  description: "Usuarios que crearon las historias de Facebook.",
+  columns: {
+    id: "Dimension hash",
+    value: "Usuarios que crearon las historias de Facebook."
+  }
+}
+
+${dim_post_socialfbstorytellers.query(`AND date <= '${dataform.projectConfig.vars.v_datetime}'`, 'ref("navegacion_fabio_20250907")')}

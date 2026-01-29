@@ -1,0 +1,24 @@
+config {
+  type: "incremental",
+  name: "dim_post_adload",
+  uniqueKey: ["id"],
+  tags: ["navigation"],
+  dependencies: ["pre_dim_post_adload_unique"],
+  bigquery: {
+    labels: {
+      "entorno": "${dataform.projectConfig.vars.entorno}", 
+      "medio": "dataesp",
+      "owner": "nlozano-grupoprisa-com",
+      "pais": "es",
+      "proyecto": "${dataform.projectConfig.vars.proyecto}",
+      "un": "prisamedia"
+    }
+  },
+  description: "Tiempo de carga del anuncio mostrado.",
+  columns: {
+    id: "Dimension hash",
+    value: "Tiempo de carga del anuncio mostrado."
+  }
+}
+
+${dim_post_adload.query(`AND date <= '${dataform.projectConfig.vars.v_datetime}'`, 'ref("navegacion_fabio_20250907")')}

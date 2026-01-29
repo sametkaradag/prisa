@@ -1,0 +1,11 @@
+config {
+  type: "assertion",
+  name: "pre_dim_mobiledeeplinkid_name_unique"
+}
+
+SELECT
+  FARM_FINGERPRINT(LOWER(TRIM(mobiledeeplinkid.name))) AS id
+FROM ${ref("navegacion_fabio_20250907")}
+WHERE mobiledeeplinkid.name IS NOT NULL
+GROUP BY 1
+HAVING COUNT(*) > 1

@@ -1,0 +1,24 @@
+config {
+  type: "incremental",
+  name: "dim_post_mobiledayssincelastuse",
+  uniqueKey: ["id"],
+  tags: ["navigation"],
+  dependencies: ["pre_dim_post_mobiledayssincelastuse_unique"],
+  bigquery: {
+    labels: {
+      "entorno": "${dataform.projectConfig.vars.entorno}", 
+      "medio": "dataesp",
+      "owner": "nlozano-grupoprisa-com",
+      "pais": "es",
+      "proyecto": "${dataform.projectConfig.vars.proyecto}",
+      "un": "prisamedia"
+    }
+  },
+  description: "N\u00famero de d\u00edas desde la \u00faltima vez que el usuario utiliz\u00f3 la aplicaci\u00f3n.",
+  columns: {
+    id: "Dimension hash",
+    value: "N\u00famero de d\u00edas desde la \u00faltima vez que el usuario utiliz\u00f3 la aplicaci\u00f3n."
+  }
+}
+
+${dim_post_mobiledayssincelastuse.query(`AND date <= '${dataform.projectConfig.vars.v_datetime}'`, 'ref("navegacion_fabio_20250907")')}

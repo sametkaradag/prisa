@@ -1,0 +1,24 @@
+config {
+  type: "incremental",
+  name: "dim_post_evar169",
+  uniqueKey: ["id"],
+  tags: ["navigation"],
+  dependencies: ["pre_dim_post_evar169_unique"],
+  bigquery: {
+    labels: {
+      "entorno": "${dataform.projectConfig.vars.entorno}", 
+      "medio": "dataesp",
+      "owner": "nlozano-grupoprisa-com",
+      "pais": "es",
+      "proyecto": "${dataform.projectConfig.vars.proyecto}",
+      "un": "prisamedia"
+    }
+  },
+  description: "Copia de Page Title solamente en p\u00e1ginas de AS. Est\u00e1 destinada a evitar el Low-Traffic, asi que es recomendable su uso como Page Title en an\u00e1lisis de AS.",
+  columns: {
+    id: "Dimension hash",
+    value: "Copia de Page Title solamente en p\u00e1ginas de AS. Est\u00e1 destinada a evitar el Low-Traffic, asi que es recomendable su uso como Page Title en an\u00e1lisis de AS."
+  }
+}
+
+${dim_post_evar169.query(`AND date <= '${dataform.projectConfig.vars.v_datetime}'`, 'ref("navegacion_fabio_20250907")')}

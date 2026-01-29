@@ -1,0 +1,24 @@
+config {
+  type: "incremental",
+  name: "dim_mobileappstoreobjectid_rank_category_type",
+  uniqueKey: ["id"],
+  tags: ["navigation"],
+  dependencies: ["pre_dim_mobileappstoreobjectid_rank_category_type_unique"],
+  bigquery: {
+    labels: {
+      "entorno": "${dataform.projectConfig.vars.entorno}", 
+      "medio": "dataesp",
+      "owner": "nlozano-grupoprisa-com",
+      "pais": "es",
+      "proyecto": "${dataform.projectConfig.vars.proyecto}",
+      "un": "prisamedia"
+    }
+  },
+  description: "Tipo de clasificaci\u00f3n (descargas, ingresos, etc.) en la categor\u00eda.",
+  columns: {
+    id: "Dimension hash",
+    value: "Tipo de clasificaci\u00f3n (descargas, ingresos, etc.) en la categor\u00eda."
+  }
+}
+
+${dim_mobileappstoreobjectid_rank_category_type.query(`AND date <= '${dataform.projectConfig.vars.v_datetime}'`, 'ref("navegacion_fabio_20250907")')}

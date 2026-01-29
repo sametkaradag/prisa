@@ -1,0 +1,24 @@
+config {
+  type: "incremental",
+  name: "dim_visid_new",
+  uniqueKey: ["id"],
+  tags: ["navigation"],
+  dependencies: ["pre_dim_visid_new_unique"],
+  bigquery: {
+    labels: {
+      "entorno": "${dataform.projectConfig.vars.entorno}", 
+      "medio": "dataesp",
+      "owner": "nlozano-grupoprisa-com",
+      "pais": "es",
+      "proyecto": "${dataform.projectConfig.vars.proyecto}",
+      "un": "prisamedia"
+    }
+  },
+  description: "Indica si el visitante es nuevo.",
+  columns: {
+    id: "Dimension hash",
+    value: "Indica si el visitante es nuevo."
+  }
+}
+
+${dim_visid_new.query(`AND date <= '${dataform.projectConfig.vars.v_datetime}'`, 'ref("navegacion_fabio_20250907")')}

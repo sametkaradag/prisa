@@ -1,0 +1,24 @@
+config {
+  type: "incremental",
+  name: "dim_post_cookies",
+  uniqueKey: ["id"],
+  tags: ["navigation"],
+  dependencies: ["pre_dim_post_cookies_unique"],
+  bigquery: {
+    labels: {
+      "entorno": "${dataform.projectConfig.vars.entorno}", 
+      "medio": "dataesp",
+      "owner": "nlozano-grupoprisa-com",
+      "pais": "es",
+      "proyecto": "${dataform.projectConfig.vars.proyecto}",
+      "un": "prisamedia"
+    }
+  },
+  description: "Estado de las cookies despu\u00e9s del procesamiento.",
+  columns: {
+    id: "Dimension hash",
+    value: "Estado de las cookies despu\u00e9s del procesamiento."
+  }
+}
+
+${dim_post_cookies.query(`AND date <= '${dataform.projectConfig.vars.v_datetime}'`, 'ref("navegacion_fabio_20250907")')}

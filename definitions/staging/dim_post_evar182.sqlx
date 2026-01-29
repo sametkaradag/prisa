@@ -1,0 +1,24 @@
+config {
+  type: "incremental",
+  name: "dim_post_evar182",
+  uniqueKey: ["id"],
+  tags: ["navigation"],
+  dependencies: ["pre_dim_post_evar182_unique"],
+  bigquery: {
+    labels: {
+      "entorno": "${dataform.projectConfig.vars.entorno}", 
+      "medio": "dataesp",
+      "owner": "nlozano-grupoprisa-com",
+      "pais": "es",
+      "proyecto": "${dataform.projectConfig.vars.proyecto}",
+      "un": "prisamedia"
+    }
+  },
+  description: "Elemento que origina el valor de la m\u00e9trica LCP de Web Vitals. Se rellena con el nombre del elemento HTML o con la URL en caso de ser una imagen o elemento multimedia",
+  columns: {
+    id: "Dimension hash",
+    value: "Elemento que origina el valor de la m\u00e9trica LCP de Web Vitals. Se rellena con el nombre del elemento HTML o con la URL en caso de ser una imagen o elemento multimedia"
+  }
+}
+
+${dim_post_evar182.query(`AND date <= '${dataform.projectConfig.vars.v_datetime}'`, 'ref("navegacion_fabio_20250907")')}

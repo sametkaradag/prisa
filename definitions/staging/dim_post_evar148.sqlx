@@ -1,0 +1,24 @@
+config {
+  type: "incremental",
+  name: "dim_post_evar148",
+  uniqueKey: ["id"],
+  tags: ["navigation"],
+  dependencies: ["pre_dim_post_evar148_unique"],
+  bigquery: {
+    labels: {
+      "entorno": "${dataform.projectConfig.vars.entorno}", 
+      "medio": "dataesp",
+      "owner": "nlozano-grupoprisa-com",
+      "pais": "es",
+      "proyecto": "${dataform.projectConfig.vars.proyecto}",
+      "un": "prisamedia"
+    }
+  },
+  description: "Informaci\u00f3n \u00fatil para detectar posibles fallos en la lectura de PMWall",
+  columns: {
+    id: "Dimension hash",
+    value: "Informaci\u00f3n \u00fatil para detectar posibles fallos en la lectura de PMWall"
+  }
+}
+
+${dim_post_evar148.query(`AND date <= '${dataform.projectConfig.vars.v_datetime}'`, 'ref("navegacion_fabio_20250907")')}

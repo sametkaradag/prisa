@@ -1,0 +1,24 @@
+config {
+  type: "incremental",
+  name: "dim_post_mobilepushpayloadid",
+  uniqueKey: ["id"],
+  tags: ["navigation"],
+  dependencies: ["pre_dim_post_mobilepushpayloadid_unique"],
+  bigquery: {
+    labels: {
+      "entorno": "${dataform.projectConfig.vars.entorno}", 
+      "medio": "dataesp",
+      "owner": "nlozano-grupoprisa-com",
+      "pais": "es",
+      "proyecto": "${dataform.projectConfig.vars.proyecto}",
+      "un": "prisamedia"
+    }
+  },
+  description: "Identificador del payload de la notificaci\u00f3n push en la app m\u00f3vil.",
+  columns: {
+    id: "Dimension hash",
+    value: "Identificador del payload de la notificaci\u00f3n push en la app m\u00f3vil."
+  }
+}
+
+${dim_post_mobilepushpayloadid.query(`AND date <= '${dataform.projectConfig.vars.v_datetime}'`, 'ref("navegacion_fabio_20250907")')}

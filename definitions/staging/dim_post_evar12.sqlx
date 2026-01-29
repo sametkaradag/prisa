@@ -1,0 +1,24 @@
+config {
+  type: "incremental",
+  name: "dim_post_evar12",
+  uniqueKey: ["id"],
+  tags: ["navigation"],
+  dependencies: ["pre_dim_post_evar12_unique"],
+  bigquery: {
+    labels: {
+      "entorno": "${dataform.projectConfig.vars.entorno}", 
+      "medio": "dataesp",
+      "owner": "nlozano-grupoprisa-com",
+      "pais": "es",
+      "proyecto": "${dataform.projectConfig.vars.proyecto}",
+      "un": "prisamedia"
+    }
+  },
+  description: "Nombre del programa de radio todo en min\u00fasculas y con barra baja. En el caso de que sea de emisora tambi\u00e9n se incluye, por ejemplo: hoy_por_hoy_radio_madrid",
+  columns: {
+    id: "Dimension hash",
+    value: "Nombre del programa de radio todo en min\u00fasculas y con barra baja. En el caso de que sea de emisora tambi\u00e9n se incluye, por ejemplo: hoy_por_hoy_radio_madrid"
+  }
+}
+
+${dim_post_evar12.query(`AND date <= '${dataform.projectConfig.vars.v_datetime}'`, 'ref("navegacion_fabio_20250907")')}

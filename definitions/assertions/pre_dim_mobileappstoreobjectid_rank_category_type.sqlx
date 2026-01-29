@@ -1,0 +1,11 @@
+config {
+  type: "assertion",
+  name: "pre_dim_mobileappstoreobjectid_rank_category_type_unique"
+}
+
+SELECT
+  FARM_FINGERPRINT(LOWER(TRIM(mobileappstoreobjectid.rank-category-type))) AS id
+FROM ${ref("navegacion_fabio_20250907")}
+WHERE mobileappstoreobjectid.rank-category-type IS NOT NULL
+GROUP BY 1
+HAVING COUNT(*) > 1

@@ -1,0 +1,24 @@
+config {
+  type: "incremental",
+  name: "dim_mobilerelaunchcampaigncontent",
+  uniqueKey: ["id"],
+  tags: ["navigation"],
+  dependencies: ["pre_dim_mobilerelaunchcampaigncontent_unique"],
+  bigquery: {
+    labels: {
+      "entorno": "${dataform.projectConfig.vars.entorno}", 
+      "medio": "dataesp",
+      "owner": "nlozano-grupoprisa-com",
+      "pais": "es",
+      "proyecto": "${dataform.projectConfig.vars.proyecto}",
+      "un": "prisamedia"
+    }
+  },
+  description: "Contenido de la campa\u00f1a de relanzamiento que trajo al usuario de vuelta a la app.",
+  columns: {
+    id: "Dimension hash",
+    value: "Contenido de la campa\u00f1a de relanzamiento que trajo al usuario de vuelta a la app."
+  }
+}
+
+${dim_mobilerelaunchcampaigncontent.query(`AND date <= '${dataform.projectConfig.vars.v_datetime}'`, 'ref("navegacion_fabio_20250907")')}

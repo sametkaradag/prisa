@@ -1,0 +1,11 @@
+config {
+  type: "assertion",
+  name: "pre_dim_visit_search_engine_unique"
+}
+
+SELECT
+  FARM_FINGERPRINT(LOWER(TRIM(visit_search_engine))) AS id
+FROM ${ref("navegacion_fabio_20250907")}
+WHERE visit_search_engine IS NOT NULL
+GROUP BY 1
+HAVING COUNT(*) > 1

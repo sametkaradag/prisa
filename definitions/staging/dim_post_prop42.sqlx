@@ -1,0 +1,24 @@
+config {
+  type: "incremental",
+  name: "dim_post_prop42",
+  uniqueKey: ["id"],
+  tags: ["navigation"],
+  dependencies: ["pre_dim_post_prop42_unique"],
+  bigquery: {
+    labels: {
+      "entorno": "${dataform.projectConfig.vars.entorno}", 
+      "medio": "dataesp",
+      "owner": "nlozano-grupoprisa-com",
+      "pais": "es",
+      "proyecto": "${dataform.projectConfig.vars.proyecto}",
+      "un": "prisamedia"
+    }
+  },
+  description: "Indica el tipo de usuario actual: an\u00f3nimo, registrado o suscriptor. Entendiendo suscriptor como aquel que tiene activa una suscripci\u00f3n que le da acceso al contenido actual. Si su suscripci\u00f3n no le diese acceso, en la p\u00e1gina actual ser\u00e1 registrado.",
+  columns: {
+    id: "Dimension hash",
+    value: "Indica el tipo de usuario actual: an\u00f3nimo, registrado o suscriptor. Entendiendo suscriptor como aquel que tiene activa una suscripci\u00f3n que le da acceso al contenido actual. Si su suscripci\u00f3n no le diese acceso, en la p\u00e1gina actual ser\u00e1 registrado."
+  }
+}
+
+${dim_post_prop42.query(`AND date <= '${dataform.projectConfig.vars.v_datetime}'`, 'ref("navegacion_fabio_20250907")')}

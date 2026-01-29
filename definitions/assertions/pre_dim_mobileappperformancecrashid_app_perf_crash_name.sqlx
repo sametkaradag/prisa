@@ -1,0 +1,11 @@
+config {
+  type: "assertion",
+  name: "pre_dim_mobileappperformancecrashid_app_perf_crash_name_unique"
+}
+
+SELECT
+  FARM_FINGERPRINT(LOWER(TRIM(mobileappperformancecrashid.app-perf-crash-name))) AS id
+FROM ${ref("navegacion_fabio_20250907")}
+WHERE mobileappperformancecrashid.app-perf-crash-name IS NOT NULL
+GROUP BY 1
+HAVING COUNT(*) > 1

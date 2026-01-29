@@ -1,0 +1,24 @@
+config {
+  type: "incremental",
+  name: "dim_va_instance_event",
+  uniqueKey: ["id"],
+  tags: ["navigation"],
+  dependencies: ["pre_dim_va_instance_event_unique"],
+  bigquery: {
+    labels: {
+      "entorno": "${dataform.projectConfig.vars.entorno}", 
+      "medio": "dataesp",
+      "owner": "nlozano-grupoprisa-com",
+      "pais": "es",
+      "proyecto": "${dataform.projectConfig.vars.proyecto}",
+      "un": "prisamedia"
+    }
+  },
+  description: "Eventos de instancia VA.",
+  columns: {
+    id: "Dimension hash",
+    value: "Eventos de instancia VA."
+  }
+}
+
+${dim_va_instance_event.query(`AND date <= '${dataform.projectConfig.vars.v_datetime}'`, 'ref("navegacion_fabio_20250907")')}
